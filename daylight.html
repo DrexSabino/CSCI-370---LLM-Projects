@@ -1,0 +1,1203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#faf8f3" />
+<title>Daylight — your day, on purpose</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --paper:#faf8f3; --card:#ffffff; --ink:#2a241f; --muted:#7d7369;
+    --line:#e4ded3; --green:#24392f; --clay:#c0663a; --soft:#f3eee4;
+    --serif:"Fraunces", ui-serif, Georgia, serif;
+    --sans:"Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:var(--sans);color:var(--ink);background:var(--paper);
+    background-image:radial-gradient(120% 70% at 50% -15%, #f6efe2 0%, #faf8f3 55%);
+    background-attachment:fixed;-webkit-font-smoothing:antialiased;min-height:100vh;
+  }
+  a{color:inherit}
+  button{font:inherit;cursor:pointer}
+  input{font:inherit;color:inherit}
+
+  .topbar{position:sticky;top:0;z-index:20;background:rgba(250,248,243,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .topbar-in{max-width:1080px;margin:0 auto;padding:11px 20px;display:flex;align-items:center;gap:14px}
+  .brand{display:flex;align-items:center;gap:9px;font-family:var(--serif);font-size:17px;letter-spacing:-.01em;text-decoration:none;margin-right:auto}
+  .mark{width:30px;height:30px;border-radius:50%;background:var(--green);display:grid;place-items:center;flex:none}
+  .mark svg{width:15px;height:15px;stroke:#f7f1e4;fill:none;stroke-width:1.7;stroke-linecap:round}
+  .tabs{display:flex;gap:2px;padding:3px;background:var(--soft);border-radius:999px}
+  .tab{padding:7px 14px;border-radius:999px;font-size:13px;text-decoration:none;color:var(--muted);transition:.15s}
+  .tab.on{background:#fff;color:var(--ink);font-weight:500;box-shadow:0 1px 2px rgba(38,33,28,.06)}
+
+  .wrap{max-width:1080px;margin:0 auto;padding:26px 20px 30px}
+  .kicker{font-size:11px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin:0}
+  .title{font-family:var(--serif);font-size:34px;line-height:1.08;letter-spacing:-.02em;margin:10px 0 8px;font-weight:400}
+  .lede{margin:0;color:var(--muted);font-size:14.5px;line-height:1.6}
+
+  .grid-main{display:grid;gap:16px;margin-top:24px}
+  @media (min-width:900px){.grid-main{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:start}}
+  .col{display:flex;flex-direction:column;gap:16px;min-width:0}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 1px 2px rgba(38,33,28,.03),0 18px 40px -34px rgba(38,33,28,.5)}
+  .card h2{font-family:var(--serif);font-size:17px;font-weight:400;letter-spacing:-.01em;margin:0}
+  .cardhead{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+  .count{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+
+  .addbar{display:flex;gap:8px;margin:13px 0 6px}
+  .addbar input[type=text]{flex:1;min-width:0;padding:9px 12px;border:1px solid var(--line);border-radius:11px;background:var(--paper);font-size:14px;outline:none}
+  .addbar input[type=text]:focus{border-color:var(--green)}
+  .addbar input[type=time]{flex:none;width:104px;padding:9px 8px;border:1px solid var(--line);border-radius:11px;background:var(--paper);font-size:13px;outline:none;color:var(--muted)}
+  .addbar button{flex:none;width:36px;height:36px;border:none;border-radius:11px;background:var(--green);color:#f7f1e4;font-size:18px;line-height:1}
+
+  ul.list{list-style:none;margin:0;padding:0}
+  .row{display:flex;align-items:flex-start;gap:11px;padding:11px 0;border-bottom:1px solid var(--line)}
+  .row:last-child{border-bottom:none}
+  .check{flex:none;width:19px;height:19px;margin-top:2px;border-radius:50%;border:1.5px solid #cdc4b7;background:transparent;display:grid;place-items:center;padding:0;transition:.15s}
+  .check svg{width:11px;height:11px;stroke:#fff;fill:none;stroke-width:2.8;opacity:0;stroke-linecap:round;stroke-linejoin:round}
+  .row.done .check,.dayrow.done .check{background:var(--green);border-color:var(--green)}
+  .row.done .check svg,.dayrow.done .check svg{opacity:1}
+  .rowmain{flex:1;min-width:0}
+  .rowtitle{margin:0;font-size:14.5px;line-height:1.45;word-break:break-word}
+  .row.done .rowtitle{text-decoration:line-through;color:var(--muted)}
+  .rowmeta{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin-top:5px;font-size:11.5px;color:var(--muted)}
+  .tag{padding:2px 7px;border-radius:999px;background:var(--soft);font-size:10px;letter-spacing:.05em;text-transform:uppercase}
+  .del{border:none;background:none;color:#b3a99c;font-size:12px;padding:2px 4px;line-height:1}
+  .del:hover{color:var(--clay)}
+
+  .reminder{background:linear-gradient(180deg,#fdf6ee,#fff);border-color:#efdfcd}
+  .reminder h2{color:#8a4a25;font-size:15px}
+  .reminder p{margin:6px 0 0;font-size:13px;color:#8a6a4a;line-height:1.6}
+
+  .attrib{margin:12px 0 0;font-size:12.5px;color:var(--muted)}
+  .quote{margin:13px 0 0;font-family:var(--serif);font-size:20px;line-height:1.36;letter-spacing:-.01em}
+  .spark{margin-top:15px;padding-top:15px;border-top:1px solid var(--line)}
+  .spark p{margin:0;font-family:var(--serif);font-style:italic;font-size:15.5px;line-height:1.5;color:#3a332c}
+  .sparkfoot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:11px}
+  .ghost{border:1px solid var(--line);background:none;border-radius:999px;padding:5px 12px;font-size:12px;color:var(--muted);transition:.15s}
+  .ghost:hover{border-color:#c9c0b2;color:var(--ink)}
+  .cta{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 16px;border-radius:999px;background:var(--green);color:#f7f1e4;font-size:12.5px;text-decoration:none;border:none}
+
+  .weekgrid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));margin-top:24px}
+  .day{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;min-height:150px}
+  .day.today{border-color:#b9cdc1;box-shadow:0 0 0 3px rgba(36,57,47,.06)}
+  .dayhead{display:flex;align-items:baseline;gap:7px;margin-bottom:6px}
+  .dayname{font-family:var(--serif);font-size:15px}
+  .daynum{font-size:11.5px;color:var(--muted)}
+  .day.today .daynum{color:var(--green);font-weight:600}
+  .daybody{flex:1}
+  .dayrow{display:flex;align-items:flex-start;gap:7px;padding:4px 0;font-size:13px;line-height:1.35}
+  .dayrow .check{width:15px;height:15px;margin-top:2px}
+  .dayrow .check svg{width:9px;height:9px;stroke-width:3}
+  .dayrow span{flex:1;min-width:0;word-break:break-word}
+  .dayrow.done span{text-decoration:line-through;color:var(--muted)}
+  .dayempty{margin:6px 0;font-size:12px;color:#b3a99c}
+  .dayadd{display:flex;gap:6px;margin-top:8px}
+  .dayadd input{flex:1;min-width:0;border:none;border-bottom:1px solid var(--line);background:none;padding:5px 0;font-size:12.5px;outline:none}
+  .dayadd input:focus{border-color:var(--green)}
+  .dayadd button{flex:none;border:none;background:var(--soft);width:24px;height:24px;border-radius:7px;color:var(--muted);line-height:1}
+
+  .bigrow{display:flex;align-items:baseline;gap:3px}
+  .big{font-family:var(--serif);font-size:58px;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+  .pct{font-family:var(--serif);font-size:22px;color:var(--muted)}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}
+  .stat b{display:block;font-family:var(--serif);font-size:21px;font-weight:400;line-height:1}
+  .stat small{display:block;margin-top:7px;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+  .note{margin:16px 0 0;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);line-height:1.55}
+  .bars{display:flex;align-items:flex-end;gap:8px;height:132px;margin-top:18px}
+  .barcol{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:7px;height:100%}
+  .bartrack{width:100%;flex:1;display:flex;align-items:flex-end;background:var(--soft);border-radius:7px;overflow:hidden}
+  .barfill{width:100%;background:var(--green);border-radius:7px}
+  .barlabel{font-size:10.5px;color:var(--muted)}
+  .empty{margin:0;padding:22px 0;text-align:center;color:var(--muted);font-size:13.5px}
+  .foot{margin:0;padding:0 20px 40px;text-align:center;font-size:11.5px;color:#a89e93}
+
+  @media (max-width:640px){
+    .wrap{padding:20px 16px 24px}
+    .title{font-size:27px}
+    .topbar-in{flex-wrap:wrap;gap:10px}
+    .brand{order:1;flex:1}
+    .tabs{order:3;flex-basis:100%;justify-content:space-between}
+    .tab{flex:1;text-align:center}
+    .big{font-size:48px}
+  }
+</style>
+<script>if (window.self !== window.top) window.parent.postMessage({ type: 'SANDBOX_DOCUMENT_START' }, '*');</script><script>
+    (function() {
+        var buffer = window.__base44_preview_native_failures;
+        if (!buffer || buffer.version !== 1 || !Array.isArray(buffer.entries)) {
+            buffer = { version: 1, entries: [], listenersInstalled: false };
+            window.__base44_preview_native_failures = buffer;
+        }
+        if (buffer.listenersInstalled) return;
+        function value(object, key) {
+            return object && typeof object[key] === 'string' ? object[key] : '';
+        }
+        function append(message) {
+            if (!message) return;
+            var normalizedMessage = String(message).slice(0, 5000);
+            for (var index = buffer.entries.length - 1; index >= 0; index--) {
+                var existing = buffer.entries[index];
+                if (existing && existing.level === 'error' && existing.message === normalizedMessage) {
+                    buffer.entries.splice(index, 1);
+                }
+            }
+            buffer.entries.push({
+                level: 'error',
+                message: normalizedMessage,
+                timestamp: Date.now()
+            });
+            if (buffer.entries.length > 100) {
+                buffer.entries.splice(0, buffer.entries.length - 100);
+            }
+        }
+        buffer.append = append;
+        function handleError(event) {
+            var target = event && event.target;
+            var tagName = value(target, 'tagName').toLowerCase() || 'window';
+            var isModule = tagName === 'script' && value(target, 'type').toLowerCase() === 'module';
+            var resourceType = isModule ? 'module' : tagName;
+            var url = value(target, 'src') || value(target, 'href') || value(event, 'filename');
+            var detail = value(event, 'message') || value(event && event.error, 'message');
+            var prefix = tagName === 'window' ? 'Native browser error' : 'Failed to load ' + resourceType;
+            append(prefix + (url ? ' ' + url : '') + (detail ? ': ' + detail : ''));
+        }
+        function rejectionReason(reason) {
+            if (typeof reason === 'string') return reason;
+            var message = value(reason, 'message');
+            if (message) return message;
+            try { return JSON.stringify(reason) || String(reason); }
+            catch (e) { return String(reason); }
+        }
+        function handleRejection(event) {
+            append('Unhandled promise rejection: ' + rejectionReason(event && event.reason));
+        }
+        function handleCspViolation(event) {
+            var blockedUri = value(event, 'blockedURI') || 'resource';
+            var directive = value(event, 'violatedDirective');
+            append('Content Security Policy blocked ' + blockedUri + (directive ? ' (' + directive + ')' : ''));
+        }
+        function overlayText(root, selector) {
+            var element = root && root.querySelector(selector);
+            return value(element, 'textContent').trim();
+        }
+        function captureViteOverlay(overlay) {
+            var root = overlay && overlay.shadowRoot;
+            var message = overlayText(root, '.message-body');
+            if (!message) return;
+            var plugin = overlayText(root, '.plugin');
+            var details = ['Vite build error: ' + (plugin ? plugin + ' ' : '') + message];
+            var file = overlayText(root, '.file');
+            var frame = overlayText(root, '.frame');
+            var stack = overlayText(root, '.stack');
+            if (file) details.push('File: ' + file);
+            if (frame) details.push(frame);
+            if (stack) details.push(stack);
+            append(details.join(String.fromCharCode(10)));
+        }
+        function captureViteOverlays(node) {
+            if (!node || node.nodeType !== 1) return;
+            if (node.matches && node.matches('vite-error-overlay')) captureViteOverlay(node);
+            if (!node.querySelectorAll) return;
+            var overlays = node.querySelectorAll('vite-error-overlay');
+            for (var index = 0; index < overlays.length; index++) captureViteOverlay(overlays[index]);
+        }
+        window.addEventListener('error', handleError, true);
+        window.addEventListener('unhandledrejection', handleRejection);
+        window.addEventListener('securitypolicyviolation', handleCspViolation);
+        if (typeof MutationObserver !== 'undefined' && document.documentElement) {
+            captureViteOverlays(document.documentElement);
+            new MutationObserver(function(records) {
+                for (var recordIndex = 0; recordIndex < records.length; recordIndex++) {
+                    var nodes = records[recordIndex].addedNodes;
+                    for (var nodeIndex = 0; nodeIndex < nodes.length; nodeIndex++) {
+                        captureViteOverlays(nodes[nodeIndex]);
+                    }
+                }
+            }).observe(document.documentElement, { childList: true, subtree: true });
+        }
+        buffer.listenersInstalled = true;
+    })();
+    </script><script data-preview-data-env-pin="true">
+    (function() {
+        var KEY = 'base44_data_env';
+        var APP_API_PATH = "/api/apps/6b11b3111360ee2978bef5fe/";
+        var STORAGE_KEY = KEY + ':' + APP_API_PATH;
+        var API_ORIGINS = ["https://app.base44.com", "https://base44.app"].map(function(u) { return new URL(u).origin; });
+        var REQUEST_INIT_KEYS = [
+            'method', 'headers', 'credentials', 'mode', 'cache', 'redirect',
+            'referrer', 'referrerPolicy', 'integrity', 'keepalive', 'signal', 'priority',
+        ];
+        var env = new URLSearchParams(window.location.search).get(KEY);
+        try {
+            if (env === 'dev' || env === 'prod') sessionStorage.setItem(STORAGE_KEY, env);
+            else env = sessionStorage.getItem(STORAGE_KEY);
+        } catch (e) {}
+        if (env !== 'dev' && env !== 'prod') return;
+        function pin(url) {
+            try {
+                var u = new URL(url, window.location.href);
+                var sameOrigin = u.origin === window.location.origin;
+                if (!sameOrigin && API_ORIGINS.indexOf(u.origin) === -1) return url;
+                // The app's own server routes and TanStack server functions build
+                // their SDK client from this request, so they need the selection too.
+                var appServerPath = sameOrigin && (
+                    u.pathname.startsWith('/api/') || u.pathname.startsWith('/_serverFn/')
+                );
+                if (!appServerPath && !u.pathname.startsWith(APP_API_PATH)) return url;
+                // Privileged function/agent routes trust this app's Preview host,
+                // not a dev parameter sent to the generic SDK API origin.
+                if (u.origin !== window.location.origin && (
+                    u.pathname.startsWith(APP_API_PATH + 'functions/') ||
+                    u.pathname.startsWith(APP_API_PATH + 'agents/')
+                )) {
+                    u = new URL(u.pathname + u.search + u.hash, window.location.origin);
+                }
+                u.searchParams.set(KEY, env);
+                return u.toString();
+            } catch (e) { return url; }
+        }
+        var origFetch = window.fetch;
+        window.fetch = function(input, init) {
+            if (typeof input === 'string' || input instanceof URL) {
+                return origFetch.call(this, pin(String(input)), init);
+            }
+            if (!input || !input.url) return origFetch.call(this, input, init);
+            var pinned = pin(input.url);
+            if (pinned === input.url) return origFetch.call(this, input, init);
+            try {
+                input = new Request(input, init);
+                if (!input.keepalive || !input.body) {
+                    return origFetch.call(this, new Request(pinned, input));
+                }
+                // RequestInit exposes an existing body as a stream, which Fetch
+                // forbids with keepalive. Buffer only that case, after init overrides.
+                var self = this;
+                return input.blob().then(function(body) {
+                    var rebuilt = { body: body };
+                    REQUEST_INIT_KEYS.forEach(function(key) {
+                        if (input[key] !== undefined) rebuilt[key] = input[key];
+                    });
+                    return origFetch.call(self, new Request(pinned, rebuilt));
+                });
+            } catch (error) { return Promise.reject(error); }
+        };
+        var origOpen = XMLHttpRequest.prototype.open;
+        XMLHttpRequest.prototype.open = function(method, url) {
+            arguments[1] = pin(String(url));
+            return origOpen.apply(this, arguments);
+        };
+    })();
+    </script><script defer data-preview-inject="true" data-parent-origins="https://app.base44.com https://superagent.base44.com" data-app-id="6b11b3111360ee2978bef5fe" data-preview-type="sandbox" data-rum-app-id="db50c921-10c3-4f12-bccb-950fa174b708" data-rum-client-token="pubfe8a4f2972b412b4556fd67e77f82cb4" data-dd-site="datadoghq.com" src="https://app.base44.com/builder-bridge.js?t=1796351163"></script><script>
+    (function() {
+        var IGNORE = { SCRIPT: 1, STYLE: 1, LINK: 1, META: 1, NOSCRIPT: 1, TEMPLATE: 1 };
+        const fire = () => window.parent.postMessage({ type: 'IFRAME_CONTENT_READY' }, '*');
+        function check() {
+            var body = document.body;
+            if (!body) return false;
+            for (var idx = 0; idx < body.children.length; idx++) {
+                if (!IGNORE[body.children[idx].tagName]) return true;
+            }
+            return false;
+        }
+        function start() {
+            if (check()) { fire(); return; }
+            var observer = new MutationObserver(function() {
+                if (check()) { fire(); observer.disconnect(); }
+            });
+            observer.observe(document.documentElement, { childList: true, subtree: true });
+        }
+        if (document.body) { start(); }
+        else { document.addEventListener('DOMContentLoaded', start, { once: true }); }
+    })();
+    </script><script>
+    (function() {
+        if (window.self === window.top) return;
+        var APP_ID = "6b11b3111360ee2978bef5fe";
+        var PREVIEW_TYPE = "sandbox";
+        var on404 = false;
+        var booted = false;
+        function detect() { return !!document.querySelector('[data-source-location^="PageNotFound:"]'); }
+        function payload() { return { app_id: APP_ID, preview_type: PREVIEW_TYPE, url_path: window.location.pathname }; }
+        function tick() {
+            var now = detect();
+            if (now && !on404) {
+                on404 = true;
+                window.parent.postMessage({ type: 'PREVIEW_PAGE_NOT_FOUND', payload: payload() }, '*');
+            } else if (!now && (on404 || !booted)) {
+                // On first tick of a fresh document, emit a cleared signal even when
+                // not currently on a 404 — the parent may have latched is404=true from
+                // a previous document at the same URL (e.g. after an iframe reload).
+                on404 = false;
+                window.parent.postMessage({ type: 'PREVIEW_PAGE_NOT_FOUND_CLEARED', payload: payload() }, '*');
+            }
+            booted = true;
+        }
+        function start() {
+            tick();
+            new MutationObserver(tick).observe(document.body, { childList: true, subtree: true });
+        }
+        if (document.body) { start(); }
+        else { document.addEventListener('DOMContentLoaded', start, { once: true }); }
+    })();
+    </script><script>
+    (function() {
+        if (window.self === window.top) return;
+        var HEADINGS = ["Your app will appear here", "Your app starts here"];
+        var shown = false;
+        var booted = false;
+        var documentId = Math.random().toString(36).slice(2);
+        function detect() {
+            var hs = document.getElementsByTagName('h1');
+            for (var i = 0; i < hs.length; i++) {
+                if (HEADINGS.indexOf((hs[i].textContent || '').trim()) !== -1) return true;
+            }
+            return false;
+        }
+        function payload() { return { app_id: "6b11b3111360ee2978bef5fe", preview_type: "sandbox", url_path: window.location.pathname, document_id: documentId }; }
+        function tick() {
+            var now = detect();
+            if (now && !shown) {
+                shown = true;
+                window.parent.postMessage({ type: 'PREVIEW_TEMPLATE_HOME_SHOWN', payload: payload() }, '*');
+            } else if (!now && (shown || !booted)) {
+                shown = false;
+                window.parent.postMessage({ type: 'PREVIEW_TEMPLATE_HOME_CLEARED', payload: payload() }, '*');
+            }
+            booted = true;
+        }
+        function start() {
+            tick();
+            new MutationObserver(tick).observe(document.body, { childList: true, subtree: true, characterData: true });
+        }
+        if (document.body) { start(); }
+        else { document.addEventListener('DOMContentLoaded', start, { once: true }); }
+    })();
+    </script><script>
+    (function() {
+        if (window.self === window.top) return;
+        function fire() { window.parent.postMessage({ type: 'REACT_ROOT_HAS_CHILDREN' }, '*'); }
+        function findRoot() {
+            return document.getElementById('root')
+                || document.getElementById('app')
+                || document.querySelector('[data-react-root]');
+        }
+        // One-shot: wait for DOMContentLoaded (static HTML parsed by then, so the
+        // Base44 convention <div id="root"> is either present or not coming),
+        // observe the root's childList until the first element child appears,
+        // then fire and disconnect. No tree-wide subtree observer.
+        function start() {
+            var root = findRoot();
+            if (!root) return;
+            if (root.childElementCount > 0) { fire(); return; }
+            var obs = new MutationObserver(function() {
+                if (root.childElementCount > 0) { fire(); obs.disconnect(); }
+            });
+            obs.observe(root, { childList: true });
+        }
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', start, { once: true });
+        } else { start(); }
+    })();
+    </script><script>
+    (function() {
+        if (window.self === window.top) return;
+        function postUnsupported(reason) {
+            window.parent.postMessage({
+                type: 'IFRAME_FIRST_CONTENTFUL_PAINT_UNSUPPORTED',
+                payload: { reason: reason, userAgent: navigator.userAgent }
+            }, '*');
+        }
+        if (typeof PerformanceObserver === 'undefined') {
+            postUnsupported('no_performance_observer');
+            return;
+        }
+        try {
+            var obs = new PerformanceObserver(function(list) {
+                var entries = list.getEntries();
+                for (var i = 0; i < entries.length; i++) {
+                    if (entries[i].name === 'first-contentful-paint') {
+                        obs.disconnect();
+                        window.parent.postMessage({ type: 'IFRAME_FIRST_CONTENTFUL_PAINT' }, '*');
+                        return;
+                    }
+                }
+            });
+            obs.observe({ type: 'paint', buffered: true });
+        } catch (e) {
+            postUnsupported('observe_threw:' + (e && e.name ? e.name : 'Error'));
+        }
+    })();
+    </script><script>
+    (function() {
+        if (window.self === window.top) return;
+        var APP_ID = "6b11b3111360ee2978bef5fe";
+        var PREVIEW_TYPE = "sandbox";
+        var DEPS_PATH = '/node_modules/.vite/deps/';
+        var fired = false;
+        function isViteDep(url) {
+            return typeof url === 'string' && url.indexOf(DEPS_PATH) !== -1;
+        }
+        var confirmed = {};
+        function looksFailed(entry) {
+            // HTTP failure status (Chrome 109+).
+            if (entry.responseStatus && entry.responseStatus >= 400) return true;
+            // Aborted / blocked / network-error: request ran, nothing decoded.
+            // decodedBodySize === 0 distinguishes from cache hits (Safari has no
+            // deliveryType, so we can't rely on it to exclude cached responses).
+            return entry.transferSize === 0
+                && entry.decodedBodySize === 0
+                && entry.duration > 0
+                && entry.responseEnd > 0;
+        }
+        // WebKit has no responseStatus and zeroes every size on a cache hit, so the
+        // size heuristic alone flags every cached dep. Re-ask the server instead; a
+        // rejected HEAD proves nothing, WebKit aborts it when the frame navigates away.
+        function confirmThenReport(entry) {
+            if (confirmed[entry.name]) return;
+            confirmed[entry.name] = true;
+            fetch(entry.name, { method: 'HEAD', cache: 'no-store' }).then(function(res) {
+                var type = res.headers.get('content-type') || '';
+                if (res.status >= 400 || type.indexOf('text/html') !== -1) report(entry, res.status);
+            }, function() {});
+        }
+        function report(entry, confirmedStatus) {
+            if (fired) return;
+            fired = true;
+            var nativeBuffer = window.__base44_preview_native_failures;
+            if (nativeBuffer && typeof nativeBuffer.append === 'function') {
+                nativeBuffer.append('Failed to load module ' + entry.name);
+            }
+            window.parent.postMessage({
+                type: 'SANDBOX_VITE_DEPS_404',
+                payload: {
+                    app_id: APP_ID,
+                    preview_type: PREVIEW_TYPE,
+                    url: entry.name,
+                    initiator_type: entry.initiatorType,
+                    response_status: entry.responseStatus || confirmedStatus
+                }
+            }, '*');
+        }
+        new PerformanceObserver(function(list) {
+            if (fired) return;
+            var entries = list.getEntries();
+            for (var i = 0; i < entries.length; i++) {
+                if (isViteDep(entries[i].name) && looksFailed(entries[i])) {
+                    if ('responseStatus' in entries[i]) {
+                        report(entries[i]);
+                        return;
+                    }
+                    confirmThenReport(entries[i]);
+                }
+            }
+        }).observe({ type: 'resource', buffered: true });
+    })();
+    </script><script>
+    (function() {
+        if (typeof PerformanceObserver === 'undefined') return;
+        var reported = {};
+        // Only the app's own module trees may put an error over the preview. A page
+        // can load an optional classic script (analytics, a widget) that fails while
+        // the app renders perfectly well; that must not read as broken app code.
+        // Recording is deliberately wider than reporting — the console buffer keeps
+        // every failed module for diagnostics.
+        function isAppModule(path) {
+            return path.indexOf('/src/') === 0 || path.indexOf('/base44/') === 0;
+        }
+        function modulePath(url) {
+            try {
+                var path = new URL(url, window.location.href).pathname;
+                // The bridge probes this standard SDK path opportunistically;
+                // legacy/custom apps are allowed not to provide it.
+                if (path === '/src/api/base44Client.js') return '';
+                if (path.indexOf('/node_modules/.vite/deps/') !== -1) return '';
+                return /[.](?:[cm]?[jt]sx?)$/i.test(path) ? path : '';
+            } catch (e) {
+                return '';
+            }
+        }
+        new PerformanceObserver(function(list) {
+            var entries = list.getEntries();
+            for (var index = 0; index < entries.length; index++) {
+                var entry = entries[index];
+                if (entry.initiatorType !== 'script') continue;
+                var status = entry.responseStatus;
+                if (!status) continue;
+                var path = modulePath(entry.name);
+                if (!path) continue;
+                if (status < 400) {
+                    // Recovered (an HMR fix re-requests it). Forget it, or breaking the
+                    // same path again later this document would be silently suppressed.
+                    delete reported[path];
+                    continue;
+                }
+                var message = status === 404
+                    ? 'Module not found: ' + path
+                    : 'Module failed to load (' + status + '): ' + path;
+                var buffer = window.__base44_preview_native_failures;
+                if (buffer && typeof buffer.append === 'function') buffer.append(message);
+                if (!isAppModule(path) || reported[path] || window.self === window.top) continue;
+                reported[path] = true;
+                window.parent.postMessage({
+                    type: 'SANDBOX_MODULE_LOAD_FAILED',
+                    payload: { path: path, status: status, message: message }
+                }, '*');
+            }
+        }).observe({ type: 'resource', buffered: true });
+    })();
+    </script><script>
+    (function() {
+        if (window.self === window.top) return;
+        if (typeof performance === 'undefined' || typeof performance.getEntriesByType !== 'function') return;
+        var DEPS_PATH = '/node_modules/.vite/deps/';
+        var QUIESCENCE_MS = 1500;
+        var POLL_MS = 500;
+        var fired = false;
+        var intervalId = setInterval(function() {
+            if (fired) return;
+            var entries = performance.getEntriesByType('resource');
+            var lastDepEnd = 0;
+            for (var i = 0; i < entries.length; i++) {
+                if (entries[i].name.indexOf(DEPS_PATH) === -1) continue;
+                if (entries[i].responseEnd > lastDepEnd) lastDepEnd = entries[i].responseEnd;
+            }
+            if (lastDepEnd === 0) return;
+            if (performance.now() - lastDepEnd >= QUIESCENCE_MS) {
+                fired = true;
+                clearInterval(intervalId);
+                window.parent.postMessage({ type: 'IFRAME_VITE_DEPS_SETTLED' }, '*');
+            }
+        }, POLL_MS);
+    })();
+    </script><script>
+        window.__base44_sdk_attach = import("/src/api/base44Client.js").then(({ base44 }) => {
+            if (base44) {
+                Object.defineProperty(window, "base44_sdk", {
+                    value: base44,
+                    writable: false,
+                    configurable: true
+                });
+            }
+        }).catch((e) => {
+            // Some legacy/custom apps may not have the standard client module.
+            // Leave window.base44_sdk undefined; PreviewLens can fall back to UI/network checks.
+            window.parent.postMessage({ type: "PREVIEW_LENS_SDK_ATTACH_FAILED", error: String(e) }, "*");
+        });
+        </script><script type="module">
+        try {
+            const { createHotContext } = await import("/@vite/client");
+            const hot = createHotContext("/__builder-bridge-hmr");
+            const previewFEVersion = Number(new URLSearchParams(window.location.search).get("previewFE_version")) || 0;
+        
+            let wsOpenedAt = 0;
+            hot.on("vite:ws:connect", () => {
+                wsOpenedAt = Date.now();
+                window.parent.postMessage({ type: "SANDBOX_WS_CONNECT" }, "*");
+            });
+            hot.on("vite:ws:disconnect", () => {
+                let sw = null;
+                try { sw = navigator.serviceWorker; } catch (e) {}  // SecurityError where storage is denied
+                const staleClient = Date.now() - wsOpenedAt < 1000 && !!(sw && sw.controller);
+                window.parent.postMessage({ type: "SANDBOX_WS_DISCONNECT", payload: { stale_client: staleClient } }, "*");
+                if (!staleClient) return;
+                // Vite awaits this before it reloads, so the reload fetches fresh modules.
+                return Promise.race([
+                    Promise.all([
+                        sw.getRegistrations().then((regs) => Promise.all(regs.map((reg) => reg.unregister()))),
+                        caches.keys().then((keys) => Promise.all(keys.map((key) => caches.delete(key)))),
+                    ]),
+                    new Promise((resolve) => setTimeout(resolve, 2000)),
+                ]).catch(() => {});
+            });
+    
+            hot.on("vite:error", (payload) => {
+                const err = payload && payload.err && typeof payload.err === "object" ? payload.err : {};
+                const message = typeof err.message === "string" ? err.message : "Unknown build error";
+                const plugin = typeof err.plugin === "string" ? `[plugin:${err.plugin}] ` : "";
+                const details = [`Vite build error: ${plugin}${message}`];
+                const loc = err.loc && typeof err.loc === "object" ? err.loc : null;
+                let file = loc && typeof loc.file === "string"
+                    ? loc.file
+                    : (typeof err.id === "string" ? err.id : "");
+                if (file) {
+                    file = file.split("?")[0];
+                    if (loc && Number.isFinite(loc.line) && Number.isFinite(loc.column)) {
+                        file += `:${loc.line}:${loc.column}`;
+                    }
+                    details.push(`File: ${file}`);
+                }
+                if (typeof err.frame === "string" && err.frame.trim()) details.push(err.frame.trim());
+                if (typeof err.stack === "string" && err.stack.trim()) details.push(err.stack.trim());
+
+                const nativeBuffer = window.__base44_preview_native_failures;
+                if (!nativeBuffer || typeof nativeBuffer.append !== "function") return;
+                nativeBuffer.append(details.join(String.fromCharCode(10)));
+            });
+    
+            let hotUpdateStartedAt = 0;
+            hot.on("vite:beforeUpdate", () => { hotUpdateStartedAt = performance.now(); });
+            hot.on("vite:afterUpdate", () => {
+                const startedAt = hotUpdateStartedAt;
+                requestAnimationFrame(() => {
+                    window.parent.postMessage({ type: "SANDBOX_HOT_UPDATE_PAINTED", duration_ms: performance.now() - startedAt }, "*");
+                });
+            });
+    
+            hot.on("vite:beforeFullReload", (reload) => {
+                window.parent.postMessage({ type: "sandbox:beforeFullReload", payload: {
+                    path: reload?.path ?? null,
+                    triggered_by: reload?.triggeredBy ?? null,
+                    ms_since_ws_connect: wsOpenedAt ? Date.now() - wsOpenedAt : null,  // ~0 = Vite's reload held while no page was connected
+                    page_age_ms: Math.round(performance.now()),
+                } }, "*");
+                if (previewFEVersion > 0) return new Promise(() => {});
+            });
+    
+        } catch (e) {
+            window.parent.postMessage({ type: "SANDBOX_WS_ATTACH_FAILED", error: String(e) }, "*");
+        }
+        </script><script>
+        (function() {
+            var INTERVAL_MS = 30 * 60 * 1000;
+            var PROBE_MS = 15 * 1000;
+            var last = Date.now();
+            function renew() {
+                last = Date.now();
+                fetch("/base44-preview-session", {
+                    credentials: 'same-origin', cache: 'no-store', headers: {"x-base44-preview-keepalive": "1"}
+                }).then(function(r) {
+                    if ((r.status === 401 || r.status === 403) && window.self !== window.top) window.parent.postMessage({ type: "preview:requestRefresh" }, '*');
+                }).catch(function() {});
+            }
+            setInterval(renew, INTERVAL_MS);
+            document.addEventListener('visibilitychange', function() {
+                if (document.visibilityState === 'visible' && Date.now() - last >= INTERVAL_MS) renew();
+            });
+            // A refused module is an opaque load error (WebKit has no responseStatus), and a grant keyed on IP+UA
+            // ends mid-page when the client's IP changes, so ask whether the session is still there.
+            var pending = 0;
+            function probe() {
+                var wait = last + PROBE_MS - Date.now();
+                if (wait <= 0) renew();
+                else if (!pending) pending = setTimeout(function() { pending = 0; renew(); }, wait);
+            }
+            window.addEventListener('error', probe, true);
+            window.addEventListener('unhandledrejection', probe);
+        })();
+        </script><script>
+    (function() {
+        if (window.self === window.top) return;
+        var lastUrl = window.location.href;
+        function notify() {
+            var url = window.location.href;
+            if (url === lastUrl) return;
+            lastUrl = url;
+            window.parent.postMessage({ type: 'APP_CHANGED_URL', url: url }, '*');
+        }
+        var origPush = history.pushState.bind(history);
+        history.pushState = function() { origPush.apply(history, arguments); notify(); };
+        var origReplace = history.replaceState.bind(history);
+        history.replaceState = function() { origReplace.apply(history, arguments); notify(); };
+        window.addEventListener('popstate', notify);
+        window.parent.postMessage({ type: 'APP_CHANGED_URL', url: window.location.href }, '*');
+    })();
+    </script></head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="#today">
+      <span class="mark">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M19 5l-1.5 1.5M6.5 17.5 5 19"/></svg>
+      </span>
+      Daylight
+    </a>
+    <nav class="tabs">
+      <a class="tab" data-tab="today" href="#today">Today</a>
+      <a class="tab" data-tab="week" href="#week">Week</a>
+      <a class="tab" data-tab="review" href="#review">Review</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" id="view"></main>
+<p class="foot">Daylight works offline · your data is saved in this browser only</p>
+
+<script>
+(function () {
+  "use strict";
+
+  var KEY = "daylight.v1";
+  var view = document.getElementById("view");
+  var route = "today";
+  var sparkOffset = 0;
+
+  /* ---------------- storage ---------------- */
+  function loadState() {
+    try {
+      var raw = localStorage.getItem(KEY);
+      var parsed = raw ? JSON.parse(raw) : null;
+      if (parsed && Object.prototype.toString.call(parsed.goals) === "[object Array]") {
+        return { goals: parsed.goals, notified: parsed.notified || {} };
+      }
+    } catch (e) {}
+    return { goals: [], notified: {} };
+  }
+  var state = loadState();
+
+  function saveState() {
+    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+  }
+
+  /* ---------------- dates ---------------- */
+  function pad(n) { return n < 10 ? "0" + n : "" + n; }
+  function iso(d) { return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); }
+  function startOfDay(d) { return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }
+  function addDays(d, n) { var c = new Date(d.getTime()); c.setDate(c.getDate() + n); return c; }
+  function startOfWeek(d) {
+    var c = startOfDay(d);
+    var dow = (c.getDay() + 6) % 7;
+    c.setDate(c.getDate() - dow);
+    return c;
+  }
+  function weekDays() {
+    var monday = startOfWeek(new Date());
+    var out = [];
+    for (var i = 0; i < 7; i++) {
+      var d = addDays(monday, i);
+      out.push({
+        date: d,
+        key: iso(d),
+        label: d.toLocaleDateString(undefined, { weekday: "short" }),
+        num: d.getDate(),
+        today: iso(d) === iso(new Date())
+      });
+    }
+    return out;
+  }
+  function longDate(d) {
+    return d.toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric" });
+  }
+  function shortDate(d) {
+    return d.toLocaleDateString(undefined, { month: "long", day: "numeric" });
+  }
+  function greeting() {
+    var h = new Date().getHours();
+    if (h < 12) return "Good morning";
+    if (h < 18) return "Good afternoon";
+    return "Good evening";
+  }
+  function timeLabel(hhmm) {
+    if (!hhmm) return "";
+    var bits = hhmm.split(":");
+    var h = parseInt(bits[0], 10);
+    var m = bits[1] || "00";
+    var suffix = h >= 12 ? "pm" : "am";
+    var hour = h % 12 === 0 ? 12 : h % 12;
+    return hour + ":" + m + " " + suffix;
+  }
+  function esc(value) {
+    return String(value == null ? "" : value).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  /* ---------------- goals ---------------- */
+  function goalsFor(key) {
+    return state.goals.filter(function (g) { return g.due_date === key; });
+  }
+  function findGoal(id) {
+    for (var i = 0; i < state.goals.length; i++) if (state.goals[i].id === id) return state.goals[i];
+    return null;
+  }
+  function sortGoals(list) {
+    return list.slice().sort(function (a, b) {
+      if (a.completed !== b.completed) return a.completed ? 1 : -1;
+      var at = a.due_time || "99:99";
+      var bt = b.due_time || "99:99";
+      if (at !== bt) return at < bt ? -1 : 1;
+      return a.title.localeCompare(b.title);
+    });
+  }
+  function addGoal(title, dateKey, time) {
+    var clean = String(title || "").trim();
+    if (!clean) return;
+    state.goals.push({
+      id: "g" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+      title: clean.slice(0, 200),
+      due_date: dateKey,
+      due_time: time || "",
+      completed: false,
+      completed_at: ""
+    });
+    saveState();
+  }
+  function toggleGoal(id) {
+    var goal = findGoal(id);
+    if (!goal) return;
+    goal.completed = !goal.completed;
+    goal.completed_at = goal.completed
+      ? new Date().toLocaleDateString(undefined, { month: "short", day: "numeric" })
+      : "";
+    saveState();
+  }
+  function removeGoal(id) {
+    state.goals = state.goals.filter(function (g) { return g.id !== id; });
+    saveState();
+  }
+
+  /* ---------------- words ---------------- */
+  var QUOTES = [
+    { text: "How we spend our days is, of course, how we spend our lives.", author: "Annie Dillard" },
+    { text: "You do not rise to the level of your goals. You fall to the level of your systems.", author: "James Clear" },
+    { text: "It is not enough to be busy. So are the ants. The question is: what are we busy about?", author: "Henry David Thoreau" },
+    { text: "Focus is a matter of deciding what things you're not going to do.", author: "John Carmack" },
+    { text: "It is not that we have a short time to live, but that we waste a lot of it.", author: "Seneca" },
+    { text: "Ordinary people think merely of spending time. Great people think of using it.", author: "Arthur Schopenhauer" },
+    { text: "You can do anything, but not everything.", author: "David Allen" },
+    { text: "Amateurs sit and wait for inspiration, the rest of us just get up and go to work.", author: "Stephen King" },
+    { text: "What we fear doing most is usually what we most need to do.", author: "Tim Ferriss" }
+  ];
+  var SPARKS = [
+    "Pick the one thing that would make today feel finished, and do it before anything else.",
+    "You do not need a better plan today. You need the first fifteen minutes of the one you already have.",
+    "Small, finished work beats a beautiful list you keep rearranging.",
+    "One thing, done properly, is worth more than five things started.",
+    "A task gets easier the moment it stops being a thought and becomes a line you cross out.",
+    "You are allowed to do less today, as long as it is the right less.",
+    "Start late. Starting is the whole trick.",
+    "Momentum is built in minutes, not in moods.",
+    "Leave one thing unfinished tonight so tomorrow has a place to begin.",
+    "The list is not the work. Close this and go do the first line."
+  ];
+  function quoteOfDay() {
+    return QUOTES[Math.floor(Date.now() / 86400000) % QUOTES.length];
+  }
+  function sparkOfDay() {
+    var day = Math.floor(Date.now() / 86400000) + sparkOffset;
+    return SPARKS[Math.abs(day) % SPARKS.length];
+  }
+
+  /* ---------------- reminders ---------------- */
+  function notify(title, body) {
+    try {
+      if ("Notification" in window && Notification.permission === "granted") {
+        new Notification(title, { body: body });
+      }
+    } catch (e) {}
+  }
+
+  function tick() {
+    if (!("Notification" in window) || Notification.permission !== "granted") return;
+    var today = iso(new Date());
+    var open = state.goals.filter(function (g) { return g.due_date === today && !g.completed; });
+    if (!open.length) return;
+
+    if (!state.notified["digest-" + today]) {
+      notify("Your goals for today", open.length + " still open: " +
+        open.slice(0, 3).map(function (g) { return g.title; }).join(", "));
+      state.notified["digest-" + today] = 1;
+      saveState();
+    }
+
+    var now = new Date();
+    var clock = pad(now.getHours()) + ":" + pad(now.getMinutes());
+    open.forEach(function (g) {
+      if (!g.due_time || g.due_time > clock) return;
+      var mark = g.id + "-" + today;
+      if (state.notified[mark]) return;
+      state.notified[mark] = 1;
+      saveState();
+      notify("Due now: " + g.title, "Planned for " + timeLabel(g.due_time) + " today.");
+    });
+  }
+
+  function reminderControl() {
+    if (!("Notification" in window)) {
+      return '<span style="font-size:12.5px;color:var(--muted)">This browser does not support notifications.</span>';
+    }
+    if (Notification.permission === "granted") {
+      return '<span style="font-size:12.5px;color:var(--green)">Reminders are on for this device.</span>';
+    }
+    if (Notification.permission === "denied") {
+      return '<span style="font-size:12.5px;color:var(--muted)">Notifications are blocked — re-enable them in your browser settings.</span>';
+    }
+    return '<button class="cta" data-enable>Turn on reminders</button>';
+  }
+
+  /* ---------------- pieces ---------------- */
+  function rowHTML(g) {
+    var meta = [];
+    if (g.due_time) meta.push('<span class="tag">' + esc(timeLabel(g.due_time)) + "</span>");
+    if (g.completed && g.completed_at) meta.push("<span>done " + esc(g.completed_at) + "</span>");
+    return (
+      '<li class="row' + (g.completed ? " done" : "") + '">' +
+        '<button class="check" data-toggle="' + g.id + '" aria-label="' + (g.completed ? "Mark as not done" : "Mark as done") + '">' +
+          '<svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>' +
+        "</button>" +
+        '<div class="rowmain">' +
+          '<p class="rowtitle">' + esc(g.title) + "</p>" +
+          (meta.length ? '<div class="rowmeta">' + meta.join("") + "</div>" : "") +
+        "</div>" +
+        '<button class="del" data-del="' + g.id + '" aria-label="Delete">✕</button>' +
+      "</li>"
+    );
+  }
+
+  function quoteCard() {
+    var q = quoteOfDay();
+    return (
+      '<section class="card" style="background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px">' +
+        '<p class="kicker">Daily spark</p>' +
+        '<p class="quote">“' + esc(q.text) + '”</p>' +
+        '<p class="attrib" style="margin:11px 0 0;font-size:12.5px;color:var(--muted)">— ' + esc(q.author) + "</p>" +
+        '<div class="spark">' +
+          "<p>" + esc(sparkOfDay()) + "</p>" +
+          '<div class="sparkfoot">' +
+            '<span class="kicker" style="letter-spacing:.12em">Written for today</span>' +
+            '<button class="ghost" data-spark>New line</button>' +
+          "</div>" +
+        "</div>" +
+      "</section>"
+    );
+  }
+
+  function dayCard(day) {
+    var items = sortGoals(goalsFor(day.key));
+    var rows = items.map(function (g) {
+      return (
+        '<div class="dayrow' + (g.completed ? " done" : "") + '">' +
+          '<button class="check" data-toggle="' + g.id + '" aria-label="Toggle">' +
+            '<svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>' +
+          "</button>" +
+          "<span>" + esc(g.title) + "</span>" +
+          '<button class="del" data-del="' + g.id + '" aria-label="Delete" style="font-size:10px">✕</button>' +
+        "</div>"
+      );
+    }).join("");
+
+    return (
+      '<div class="day' + (day.today ? " today" : "") + '">' +
+        '<div class="dayhead"><span class="dayname">' + esc(day.label) + '</span><span class="daynum">' + day.num + "</span></div>" +
+        '<div class="daybody">' + (rows || '<p class="dayempty">—</p>') + "</div>" +
+        '<form class="dayadd" data-add="' + day.key + '">' +
+          '<input name="title" placeholder="Add…" maxlength="200" />' +
+          '<button type="submit" aria-label="Add">+</button>' +
+        "</form>" +
+      "</div>"
+    );
+  }
+
+  /* ---------------- views ---------------- */
+  function renderToday() {
+    var items = sortGoals(goalsFor(iso(new Date())));
+    var done = items.filter(function (g) { return g.completed; }).length;
+    var open = items.length - done;
+    var lede = !items.length
+      ? "Nothing planned yet. Add the first thing that matters today."
+      : !open
+        ? "All " + items.length + " done. The day is yours."
+        : done + " of " + items.length + " done — " + open + " still open.";
+
+    var html = "";
+    html += '<p class="kicker">' + esc(greeting()) + " · " + esc(longDate(new Date())) + "</p>";
+    html += '<h1 class="title">Make today count.</h1>';
+    html += '<p class="lede">' + esc(lede) + "</p>";
+    html += '<div class="grid-main">';
+
+    html += '<div style="display:flex;flex-direction:column;gap:16px;min-width:0">';
+    html += '<section class="card" style="background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px">';
+    html += '<div class="cardhead"><h2>Today</h2><span class="count">' + done + "/" + items.length + "</span></div>";
+    html += '<form class="addbar" data-add="' + iso(new Date()) + '">';
+    html += '<input type="text" name="title" placeholder="Add a task or goal for today…" maxlength="200" />';
+    html += '<input type="time" name="time" aria-label="Due time" />';
+    html += '<button type="submit" aria-label="Add">+</button>';
+    html += "</form>";
+    html += items.length
+      ? '<ul class="list">' + items.map(rowHTML).join("") + "</ul>"
+      : '<p class="empty">Your day is a blank page.</p>';
+    html += "</section>";
+
+    if (open) {
+      html += '<section class="card reminder" style="border:1px solid #efdfcd;border-radius:18px;padding:18px">';
+      html += '<h2 style="font-size:15px">Still open today</h2>';
+      html += '<p style="margin:7px 0 0;font-size:13px;color:var(--muted);line-height:1.55">' +
+        open + (open === 1 ? " item has" : " items have") + " not been marked complete yet.</p>";
+      html += "</section>";
+    }
+    html += "</div>";
+
+    html += '<div style="display:flex;flex-direction:column;gap:16px;min-width:0">';
+    html += quoteCard();
+    html += '<section class="card" style="background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px">';
+    html += '<p class="kicker">Reminders</p>';
+    html += '<p style="margin:11px 0 0;font-size:13px;color:var(--muted);line-height:1.6">Daylight can nudge you when a timed item comes due, and remind you what is still open.</p>';
+    html += '<div style="margin-top:13px">' + reminderControl() + "</div>";
+    html += "</section>";
+    html += '<a class="cta" href="#week">See the week ahead</a>';
+    html += "</div>";
+
+    html += "</div>";
+    view.innerHTML = html;
+  }
+
+  function renderWeek() {
+    var days = weekDays();
+    var inWeek = state.goals.filter(function (g) {
+      return days.some(function (d) { return d.key === g.due_date; });
+    });
+    var done = inWeek.filter(function (g) { return g.completed; }).length;
+    var open = inWeek.length - done;
+
+    var lede = !inWeek.length
+      ? "Nothing planned yet — add something to any day."
+      : !open
+        ? "Everything planned this week is done."
+        : open + " open across " + inWeek.length + " planned " + (inWeek.length === 1 ? "item" : "items") + ".";
+
+    var html = "";
+    html += '<p class="kicker">' + esc(shortDate(days[0].date)) + " — " + esc(shortDate(days[6].date)) + "</p>";
+    html += '<h1 class="title">The week ahead</h1>';
+    html += '<p class="lede">' + esc(lede) + "</p>";
+    html += '<div class="weekgrid">' + days.map(dayCard).join("") + "</div>";
+    view.innerHTML = html;
+  }
+
+  function renderReview() {
+    var days = weekDays();
+    var inWeek = state.goals.filter(function (g) {
+      return days.some(function (d) { return d.key === g.due_date; });
+    });
+    var done = inWeek.filter(function (g) { return g.completed; });
+    var open = inWeek.filter(function (g) { return !g.completed; });
+    var percent = inWeek.length ? Math.round((done.length / inWeek.length) * 100) : 0;
+
+    var perDay = days.map(function (d) {
+      return {
+        label: d.label,
+        done: inWeek.filter(function (g) { return g.due_date === d.key && g.completed; }).length
+      };
+    });
+    var best = perDay.slice().sort(function (a, b) { return b.done - a.done; })[0];
+    var bestDay = best && best.done ? best.label : "—";
+    var peak = Math.max.apply(null, perDay.map(function (d) { return d.done; }).concat([1]));
+
+    var bars = perDay.map(function (d) {
+      var height = d.done ? Math.max(Math.round((d.done / peak) * 100), 8) : 0;
+      return '<div class="barcol"><div class="bartrack"><div class="barfill" style="height:' + height + '%"></div></div>' +
+        '<span class="barlabel">' + esc(d.label) + "</span></div>";
+    }).join("");
+
+    var note = !inWeek.length
+      ? "Nothing was planned this week, so there is nothing to measure yet."
+      : percent === 100
+        ? "Everything you planned is done. That is a rare and good week."
+        : percent >= 60
+          ? done.length + " of " + inWeek.length + " done — a steady week. Finish the rest or let them go."
+          : done.length + " of " + inWeek.length + " done. A short list you finish beats a long one you don't.";
+
+    var html = "";
+    html += '<p class="kicker">' + esc(shortDate(days[0].date)) + " — " + esc(shortDate(days[6].date)) + "</p>";
+    html += '<h1 class="title">The week in review</h1>';
+    html += '<div class="grid-main">';
+
+    html += '<div style="display:flex;flex-direction:column;gap:16px;min-width:0">';
+    html += '<section class="card" style="background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px">';
+    html += '<div class="bigrow"><span class="big">' + percent + '</span><span class="pct">%</span></div>';
+    html += '<p class="kicker" style="margin-top:10px">of this week completed</p>';
+    html += '<div class="stats">';
+    html += '<div class="stat"><b>' + done.length + "</b><small>done</small></div>";
+    html += '<div class="stat"><b>' + open.length + "</b><small>still open</small></div>";
+    html += '<div class="stat"><b>' + esc(bestDay) + "</b><small>best day</small></div>";
+    html += "</div>";
+    html += '<p class="note">' + esc(note) + "</p>";
+    html += "</section>";
+
+    html += '<section class="card" style="background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px">';
+    html += "<h2>Completed by day</h2>";
+    html += '<div class="bars">' + bars + "</div>";
+    html += "</section>";
+    html += "</div>";
+
+    html += '<div style="display:flex;flex-direction:column;gap:16px;min-width:0">';
+    html += '<section class="card" style="background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px">';
+    html += '<div class="cardhead"><h2>Left open</h2><span class="count">' + open.length + "</span></div>";
+    html += open.length
+      ? '<ul class="list" style="margin-top:6px">' + sortGoals(open).map(rowHTML).join("") + "</ul>"
+      : '<p class="empty">Every planned thing got done this week.</p>';
+    html += "</section>";
+    html += '<a class="cta" href="#today">Back to today</a>';
+    html += "</div>";
+
+    html += "</div>";
+    view.innerHTML = html;
+  }
+
+  function render() {
+    var hash = (location.hash || "").replace("#", "");
+    route = hash === "week" || hash === "review" ? hash : "today";
+    document.querySelectorAll(".tab").forEach(function (tab) {
+      tab.classList.toggle("on", tab.getAttribute("data-tab") === route);
+    });
+    if (route === "week") renderWeek();
+    else if (route === "review") renderReview();
+    else renderToday();
+  }
+
+  /* ---------------- events ---------------- */
+  document.addEventListener("click", function (event) {
+    var target = event.target;
+    if (!target.closest) return;
+
+    var toggle = target.closest("[data-toggle]");
+    if (toggle) {
+      toggleGoal(toggle.getAttribute("data-toggle"));
+      render();
+      return;
+    }
+
+    var del = target.closest("[data-del]");
+    if (del) {
+      removeGoal(del.getAttribute("data-del"));
+      render();
+      return;
+    }
+
+    if (target.closest("[data-spark]")) {
+      sparkOffset += 1;
+      render();
+      return;
+    }
+
+    if (target.closest("[data-enable]")) {
+      Notification.requestPermission().then(function () { render(); });
+    }
+  });
+
+  document.addEventListener("submit", function (event) {
+    var form = event.target.closest("form[data-add]");
+    if (!form) return;
+    event.preventDefault();
+    var titleInput = form.querySelector('input[name="title"]');
+    var timeInput = form.querySelector('input[name="time"]');
+    var key = form.getAttribute("data-add");
+    addGoal(titleInput.value, key, timeInput ? timeInput.value : "");
+    render();
+    var again = document.querySelector('form[data-add="' + key + '"] input[name="title"]');
+    if (again) again.focus();
+  });
+
+  window.addEventListener("hashchange", render);
+
+  render();
+  tick();
+  setInterval(tick, 30000);
+})();
+</script>
+</body>
+</html>
